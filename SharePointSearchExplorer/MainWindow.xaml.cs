@@ -218,11 +218,7 @@ public sealed partial class MainWindow : Window
         App.Settings.Save();
         try
         {
-            if (!UpdateService.Install(update))
-            {
-                ShowNotice("Update", "The update wasn't installed: Windows needs administrator permission to replace the app in its folder.", InfoBarSeverity.Warning);
-                return;
-            }
+            UpdateService.Install(update);
         }
         catch (Exception ex)
         {
@@ -230,7 +226,7 @@ public sealed partial class MainWindow : Window
             return;
         }
 
-        // The new version has started; close this one (Closed also closes the Properties and code windows).
+        // The installer is waiting for this instance to exit; close it (Closed also closes the Properties and code windows).
         Close();
         Application.Current.Exit();
     }

@@ -438,7 +438,7 @@ public sealed partial class SettingsPage : Page
             UpdateState.Ready => $"Version {available} is downloaded and ready to install. You have {current}.",
             UpdateState.UpToDate => $"You're up to date (version {current}).",
             UpdateState.Failed => UpdateService.LastError ?? "Couldn't check for updates.",
-            _ => $"You have version {current}. Newer releases are downloaded from GitHub and replace this app's .exe.",
+            _ => $"You have version {current}. Newer releases are downloaded from GitHub and replace this app's files.",
         };
         UpdateButton.Content = state == UpdateState.Ready ? "Install and restart" : "Check for updates";
         UpdateButton.IsEnabled = !working;

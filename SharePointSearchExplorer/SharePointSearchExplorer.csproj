@@ -17,13 +17,15 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <LangVersion>latest</LangVersion>
 
-    <!-- Unpackaged + self-contained Windows App SDK: runs directly from the build output, no MSIX or runtime installer needed. -->
+    <!-- Unpackaged + self-contained Windows App SDK: runs directly from the build output, no MSIX or runtime installer needed.
+         Releases are a folder, not a single .exe: build\publish.ps1 puts this app in app\ with the launcher
+         (SharePointSearchExplorer.Launcher) beside it. -->
     <WindowsPackageType>None</WindowsPackageType>
     <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
     <EnableMsixTooling>true</EnableMsixTooling>
 
     <!-- Release tags on GitHub are "v" + this (e.g. v1.1.0); the in-app update check compares the two. -->
-    <Version>1.1.1</Version>
+    <Version>1.2.0</Version>
     <Product>SharePoint Search Explorer</Product>
     <AssemblyTitle>SharePoint Search Explorer</AssemblyTitle>
     <Description>A WinUI 3 client for the SharePoint Search REST API.</Description>
@@ -49,8 +51,13 @@
     <PackageReference Include="Microsoft.Identity.Client.Extensions.Msal" Version="4.90.1" />
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.4654" />
     <!-- Experimental channel for the WinUI TableView (Microsoft.UI.Xaml.Controls.Tabular) used by the property tables.
-         Move to the stable Windows App SDK release that includes TableView once it ships. -->
-    <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.5.4-experimental" />
+         Move to the stable Windows App SDK release that includes TableView once it ships.
+         Only the components the app uses (WinUI, and what it depends on), not the Microsoft.WindowsAppSDK metapackage,
+         which would also ship the AI, ML (ONNX Runtime, DirectML), Widgets and Search runtimes the app never loads.
+         These are the versions the 2.5.4-experimental metapackage pins; keep them in step with it. -->
+    <PackageReference Include="Microsoft.WindowsAppSDK.WinUI" Version="2.3.10-experimental" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.DWrite" Version="2.1.1-experimental" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.Runtime" Version="2.5.4-experimental" />
   </ItemGroup>
 
 </Project>
