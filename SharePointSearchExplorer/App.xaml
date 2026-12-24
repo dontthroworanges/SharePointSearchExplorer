@@ -7,7 +7,7 @@
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
-                <!-- Styles for the experimental WinUI TableView (Windows App SDK 2.5 experimental). -->
+                <!-- Styles for the experimental WinUI TableView (Windows App SDK 2.7 experimental). -->
                 <TabularControlsResources xmlns="using:Microsoft.UI.Xaml.Controls.Tabular" />
             </ResourceDictionary.MergedDictionaries>
 

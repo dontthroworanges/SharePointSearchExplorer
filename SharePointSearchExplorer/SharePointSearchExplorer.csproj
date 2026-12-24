@@ -25,7 +25,7 @@
     <EnableMsixTooling>true</EnableMsixTooling>
 
     <!-- Release tags on GitHub are "v" + this (e.g. v1.1.0); the in-app update check compares the two. -->
-    <Version>1.2.0</Version>
+    <Version>1.2.1</Version>
     <Product>SharePoint Search Explorer</Product>
     <AssemblyTitle>SharePoint Search Explorer</AssemblyTitle>
     <Description>A WinUI 3 client for the SharePoint Search REST API.</Description>
@@ -54,10 +54,10 @@
          Move to the stable Windows App SDK release that includes TableView once it ships.
          Only the components the app uses (WinUI, and what it depends on), not the Microsoft.WindowsAppSDK metapackage,
          which would also ship the AI, ML (ONNX Runtime, DirectML), Widgets and Search runtimes the app never loads.
-         These are the versions the 2.5.4-experimental metapackage pins; keep them in step with it. -->
-    <PackageReference Include="Microsoft.WindowsAppSDK.WinUI" Version="2.3.10-experimental" />
-    <PackageReference Include="Microsoft.WindowsAppSDK.DWrite" Version="2.1.1-experimental" />
-    <PackageReference Include="Microsoft.WindowsAppSDK.Runtime" Version="2.5.4-experimental" />
+         These are the versions the 2.7.1-experimental metapackage pins; keep them in step with it. -->
+    <PackageReference Include="Microsoft.WindowsAppSDK.WinUI" Version="2.7.1-experimental" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.DWrite" Version="2.7.1-experimental" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.Runtime" Version="2.7.1-experimental" />
   </ItemGroup>
 
 </Project>
